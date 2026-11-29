@@ -1,0 +1,244 @@
+/* ==========================================================
+   BiciRuta · Hoja de estilos de la tienda (index.html)
+   Práctica 06 · 0373 LM · UT 6 CSS3
+   ========================================================== */
+
+/* ---------- Paleta (contraste medido, WCAG 2.x) ----------
+   Texto #222222 sobre blanco ............. 15,91:1  AA ✔
+   Crema #F4EAD8 sobre verde #152A1D ...... 12,75:1  AA ✔
+   Naranja #E6945A sobre verde #152A1D .... 6,34:1   AA ✔
+   Verde #152A1D sobre naranja #E6945A .... 6,34:1   AA ✔
+   Naranja oscuro #A4501A sobre blanco .... 5,61:1   AA ✔
+   Gris #666666 sobre blanco .............. 5,74:1   AA ✔
+   Naranja #E6945A sobre blanco ........... 2,40:1   ✘ (solo bordes y fondos)
+   ---------------------------------------------------------- */
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: #152a1d;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: #152a1d;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera {
+  background-color: #152a1d;
+  color: #f4ead8;
+  padding: 1rem 1.5rem;
+}
+
+.cabecera img {
+  width: 12.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* S3 · combinador hijo (0,1,1): solo los li hijos directos del menú */
+.menu > li {
+  display: inline-block;
+  margin-right: 1.25rem;
+}
+
+.menu a {
+  color: #f4ead8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* S2 · atributo (0,2,1): enlace de la página actual en naranja */
+.menu a[aria-current="page"] {
+  color: #e6945a;
+  border-bottom: 2px solid #e6945a;
+}
+
+/* S1 · atributo + pseudoelemento (0,1,2): enlaces externos */
+a[href^="http"]::after {
+  content: " ↗";
+}
+
+/* ---------- Contenido principal ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.portada {
+  margin-bottom: 2.5rem;
+}
+
+/* S4 · hermano adyacente (0,0,2): párrafo justo después del h1 */
+h1 + p {
+  font-size: 1.25rem;
+}
+
+/* ---------- Tarjetas de producto ---------- */
+.producto {
+  display: inline-block;
+  vertical-align: top;
+  position: relative;
+  width: 250px;
+  padding: 1rem;
+  margin: 0 0.5rem 1.5rem 0;
+  border: 1px solid #d8d2c6;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+/* S5 · pseudoclase estructural (0,2,0): tarjetas pares en crema claro */
+.producto:nth-of-type(even) {
+  background-color: #fbf6ee;
+}
+
+/* S6 · dos clases (0,2,0) y pseudoelemento (0,2,1): tarjetas en oferta */
+.producto.oferta {
+  border: 2px solid #e6945a;
+}
+
+.producto.oferta::before {
+  content: "OFERTA";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: #e6945a;
+  color: #152a1d;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.producto img {
+  margin-bottom: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.descripcion {
+  color: #666666;
+}
+
+.precio {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+/* El precio de las ofertas en naranja oscuro (5,61:1 sobre blanco) */
+.oferta .precio {
+  color: #a4501a;
+}
+
+/* S7 · descendiente (0,1,1): precio antiguo tachado más pequeño y gris */
+.precio del {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #666666;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background-color: #e6945a;
+  color: #152a1d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* S8 · pseudoclases (0,2,0): ratón y foco con teclado */
+.boton:hover {
+  background-color: #152a1d;
+  color: #f4ead8;
+}
+
+.boton:focus-visible {
+  outline: 3px solid #152a1d;
+  outline-offset: 3px;
+}
+
+/* ---------- Aviso del taller ---------- */
+.aviso {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid #e6945a;
+  border-radius: 0.5rem;
+  background-color: #f4ead8;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  background-color: #152a1d;
+  color: #f4ead8;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie a {
+  color: #e6945a;
+}
