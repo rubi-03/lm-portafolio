@@ -1,0 +1,226 @@
+/* ==========================================================
+   BiciRuta · Hoja de estilos del taller (taller.html)
+   Práctica 06 · Fase 5 · 0373 LM · UT 6 CSS3
+   ========================================================== */
+
+/* ---------- Paleta y contraste medido (WebAIM, nivel AA) ----------
+   Texto #222222 sobre blanco ............. 15,9:1   AA ✔
+   Crema #F4EAD8 sobre verde #152A1D ...... 12,75:1  AA ✔
+   Naranja #E6945A sobre verde #152A1D .... 6,33:1   AA ✔
+   Naranja oscuro #A4501A sobre blanco .... 5,61:1   AA ✔
+   Gris #666666 sobre blanco .............. 5,74:1   AA ✔
+   Texto #222222 sobre crema #F4EAD8 ...... 13,34:1  AA ✔
+   ------------------------------------------------------------------ */
+
+/* ---------- Base (selectores de etiqueta) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: #152a1d;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #a4501a;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+  background-color: #152a1d;
+  color: #f4ead8;
+  padding: 1.5rem;
+}
+
+header img {
+  width: 12.5rem;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  color: #f4ead8;
+}
+
+/* Combinador hijo: solo el párrafo que es hijo directo del header */
+header > p {
+  font-size: 1.125rem;
+  margin: 0 0 1rem;
+}
+
+nav p {
+  margin: 0;
+}
+
+nav a {
+  color: #f4ead8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Pseudoclases: enlaces del menú con el ratón encima o con foco de teclado */
+nav a:hover,
+nav a:focus-visible {
+  color: #e6945a;
+  text-decoration: underline;
+}
+
+/* ---------- Contenido principal centrado ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+/* Combinador hermano adyacente: línea separadora entre secciones */
+section + section {
+  border-top: 1px solid #d8d2c6;
+  padding-top: 2rem;
+}
+
+/* ---------- Selector de id ---------- */
+#servicios ul {
+  list-style: none;
+  padding: 0;
+}
+
+#servicios li {
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #d8d2c6;
+  border-left: 6px solid #e6945a;
+  border-radius: 0.5rem;
+}
+
+/* Pseudoclase estructural: servicios pares con fondo crema */
+#servicios li:nth-child(even) {
+  background-color: #f4ead8;
+}
+
+/* ---------- Demostración de especificidad ----------
+   Dos reglas dan color a los precios de la lista de servicios:
+     #servicios .precio  -> (1,1,0)  verde oscuro   (escrita primero)
+     .precio             -> (0,1,0)  naranja oscuro (escrita después)
+   Gana #servicios .precio aunque .precio aparece más tarde, porque
+   tiene un id y su especificidad es mayor. El orden solo desempata
+   cuando la especificidad es igual. Para comprobarlo se puede
+   comentar #servicios .precio: los precios pasan a naranja oscuro.
+   ---------------------------------------------------- */
+#servicios .precio {
+  color: #152a1d;
+}
+
+/* Selector de clase */
+.precio {
+  font-weight: 700;
+  color: #a4501a;
+  white-space: nowrap;
+}
+
+/* ---------- Pasos y consejos ---------- */
+#revision ol {
+  padding-left: 1.5rem;
+}
+
+#revision li {
+  margin-bottom: 0.5rem;
+}
+
+q {
+  font-style: italic;
+}
+
+/* ---------- Horario ---------- */
+dl {
+  display: inline-block;
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: #f4ead8;
+}
+
+dt {
+  font-weight: 600;
+  color: #152a1d;
+}
+
+dd {
+  margin: 0 0 0.5rem 1rem;
+}
+
+/* ---------- Contacto ---------- */
+address {
+  font-style: normal;
+}
+
+address p {
+  margin: 0 0 0.5rem;
+}
+
+/* Selectores de atributo: iconos según el tipo de enlace */
+a[href^="tel:"]::before {
+  content: "☎ ";
+}
+
+a[href^="mailto:"]::before {
+  content: "✉ ";
+}
+
+a[target="_blank"]::after {
+  content: " ↗";
+}
+
+/* ---------- Pie ---------- */
+footer {
+  background-color: #152a1d;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: #e6945a;
+  font-weight: 600;
+}
