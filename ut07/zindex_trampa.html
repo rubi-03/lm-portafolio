@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La trampa del z-index</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+      }
+      .cabecera {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #152a1d;
+        color: #f4ead8;
+        padding: 16px;
+      }
+      .contenido {
+        position: relative;
+        z-index: 1;
+        padding: 16px;
+      } /* añadido «para que se vea encima» */
+      .tarjeta {
+        height: 400px;
+        margin-bottom: 16px;
+        background: #f4ead8;
+        padding: 16px;
+      }
+      .modal-fondo {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.6);
+        display: grid;
+        place-items: center;
+      }
+      .modal {
+        background: #fff;
+        padding: 24px;
+        border-radius: 8px;
+        max-width: 320px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cabecera">BiciRuta · cabecera fija (z-index: 10)</header>
+    <main class="contenido">
+      <div class="tarjeta">Tarjeta 1</div>
+      <div class="tarjeta">Tarjeta 2</div>
+    </main>
+    <!-- Solución aplicada: el modal se saca de <main class="contenido"> y pasa a ser
+       hijo directo de <body>. Así no queda atrapado en el contexto de apilamiento
+       de .contenido y su z-index: 1000 compite con la cabecera (z-index: 10).
+       Solución alternativa: quitar el z-index: 1 de .contenido. -->
+    <div class="modal-fondo">
+      <div class="modal" role="dialog" aria-labelledby="t-modal">
+        <h1 id="t-modal">Producto añadido</h1>
+        <p>
+          El modal tiene z-index: 1000… ¿por qué la cabecera sigue encima del
+          fondo oscuro?
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

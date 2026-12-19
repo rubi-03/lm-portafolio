@@ -1,0 +1,162 @@
+/* ==========================================================
+   BiciRuta · Posicionamiento (UT 7)
+   Escribe aquí TODAS las reglas de esta práctica.
+   No modifiques estilos.css (es la hoja de la práctica 06).
+   ========================================================== */
+/* ----------------------------------------------------------
+   ORDEN DE LAS CAPAS (z-index):
+     capa 0  · contenido normal          -> sin z-index
+     capa 1  · insignias de descuento    -> z-index: 1
+               (encima de la foto, debajo de la cabecera)
+     capa 20 · cabecera sticky y carrito -> z-index: 20
+               (el contenido pasa por debajo al desplazarse)
+     capa 30 · aviso de cookies fijo     -> z-index: 30
+               (por encima de todo, cabecera incluida)
+   Saltos de 10 para poder añadir capas intermedias.
+   ---------------------------------------------------------- */
+
+/* Fase 1 · display y overflow */
+/* Franja de categorías: una sola línea con scroll horizontal */
+.categorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  background-color: #f4ead8;
+  white-space: nowrap; /* impide que los enlaces salten de línea */
+  overflow-x: auto; /* si no caben, aparece desplazamiento horizontal */
+}
+.categorias li {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+.categorias a {
+  display: inline-block; /* «píldora»: respeta padding y border-radius */
+  padding: 0.35rem 1rem;
+  border: 1px solid #d9d2c3;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #152a1d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Descripciones en una sola línea, cortadas con «…» */
+.descripcion {
+  white-space: nowrap; /* todo en una línea */
+  overflow: hidden; /* se oculta lo que sobresale */
+  text-overflow: ellipsis; /* se indica el corte con puntos suspensivos */
+}
+
+/* Producto agotado: no aparece ni deja hueco */
+.producto.agotado {
+  display: none;
+}
+/* Aviso que solo tiene sentido en papel */
+.solo-impresion {
+  display: none;
+}
+@media print {
+  .solo-impresion {
+    display: block;
+  }
+  .cookies,
+  .carrito,
+  .categorias {
+    display: none;
+  }
+}
+
+/* Fase 2 · cabecera fija */
+/* Prueba previa con fixed (se deja comentada para la comparativa):
+.cabecera { position: fixed; top: 0; width: 100%; }
+*/
+
+.cabecera {
+  position: sticky; /* se queda pegada arriba al desplazarse */
+  top: 0;
+  z-index: 20; /* el contenido pasa por debajo */
+}
+.cabecera > img {
+  width: 160px; /* logo reducido */
+  height: auto;
+}
+
+/* Fase 3 · insignias y panel del carrito */
+/* Fase 3 · insignias y panel del carrito */
+
+/* La foto pasa a ser el contenedor de referencia de la insignia */
+.foto {
+  position: relative;
+}
+
+.insignia {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background-color: #8c3f0d;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Carrito: la cabecera (sticky) es su referencia */
+.carrito {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+.carrito summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background-color: #e6945a;
+  color: #152a1d;
+  font-weight: 600;
+}
+.carrito summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Panel flotante: el <details> (absolute) es su referencia */
+.panel-carrito {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 16rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #222222;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Fase 4 · z-index y aviso de cookies */
+.cookies {
+  position: fixed; /* fijo respecto a la ventana */
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30; /* por encima de la cabecera (20) */
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  background-color: #152a1d;
+  color: #f4ead8;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.cookies p {
+  margin: 0;
+}
+.cookies .boton {
+  margin-left: 0.5rem;
+  background-color: #e6945a;
+  color: #152a1d;
+}
+
+/* Espacio al final del pie para que el aviso no tape su texto */
+.pie {
+  padding-bottom: 8rem;
+}
